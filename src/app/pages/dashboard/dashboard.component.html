@@ -1,0 +1,166 @@
+<div class="page">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Dashboard</h2>
+      <p>Manage and track all your short links</p>
+    </div>
+    <button mat-flat-button color="primary" routerLink="/create-link" class="create-btn">
+      <mat-icon>add</mat-icon>
+      Create Link
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <div class="stat-icon blue">
+        <mat-icon>link</mat-icon>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ urls().length }}</span>
+        <span class="stat-label">Total Links</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon green">
+        <mat-icon>touch_app</mat-icon>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ totalClicks }}</span>
+        <span class="stat-label">Total Clicks</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon purple">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ activeCount }}</span>
+        <span class="stat-label">Active Links</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon orange">
+        <mat-icon>bar_chart</mat-icon>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ urls().length ? (totalClicks / urls().length | number:'1.1-1') : 0 }}</span>
+        <span class="stat-label">Avg Clicks / Link</span>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- URL Table -->
+  <mat-card class="table-card">
+    <div class="table-header">
+      <h3>Your Links</h3>
+      <button mat-icon-button (click)="load()" matTooltip="Refresh">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    } @else if (urls().length === 0) {
+      <div class="empty-state">
+        <mat-icon>link_off</mat-icon>
+        <h4>No links yet</h4>
+        <p>Create your first short link to get started</p>
+        <button mat-flat-button color="primary" routerLink="/create-link">Create Link</button>
+      </div>
+    } @else {
+      <div class="table-container">
+        <table mat-table [dataSource]="urls()" class="url-table">
+
+          <!-- Short URL Column -->
+          <ng-container matColumnDef="shortUrl">
+            <th mat-header-cell *matHeaderCellDef>Short URL</th>
+            <td mat-cell *matCellDef="let url">
+              <div class="short-url-cell">
+                <span class="short-code">{{ url.shortCode }}</span>
+                <button mat-icon-button class="icon-btn" (click)="copyUrl(url.shortCode)" matTooltip="Copy">
+                  <mat-icon>content_copy</mat-icon>
+                </button>
+                <button mat-icon-button class="icon-btn" (click)="openInNew(url.shortCode)" matTooltip="Open">
+                  <mat-icon>open_in_new</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Long URL Column -->
+          <ng-container matColumnDef="longUrl">
+            <th mat-header-cell *matHeaderCellDef>Destination</th>
+            <td mat-cell *matCellDef="let url">
+              <span class="long-url" [matTooltip]="url.longUrl">{{ url.longUrl }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Clicks Column -->
+          <ng-container matColumnDef="clicks">
+            <th mat-header-cell *matHeaderCellDef>Clicks</th>
+            <td mat-cell *matCellDef="let url">
+              <span class="clicks-badge">{{ url.clickCount }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let url">
+              @if (isExpired(url)) {
+                <span class="chip chip-expired">Expired</span>
+              } @else if (url.active) {
+                <span class="chip chip-active">Active</span>
+              } @else {
+                <span class="chip chip-inactive">Inactive</span>
+              }
+            </td>
+          </ng-container>
+
+          <!-- Created Column -->
+          <ng-container matColumnDef="created">
+            <th mat-header-cell *matHeaderCellDef>Created</th>
+            <td mat-cell *matCellDef="let url">
+              <span class="date-text">{{ url.createdAt | date:'MMM d, y' }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let url">
+              <button mat-icon-button [matMenuTriggerFor]="menu" class="action-menu-btn">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="viewAnalytics(url.id)">
+                  <mat-icon>bar_chart</mat-icon> Analytics
+                </button>
+                <button mat-menu-item (click)="copyUrl(url.shortCode)">
+                  <mat-icon>content_copy</mat-icon> Copy Link
+                </button>
+                <button mat-menu-item (click)="openInNew(url.shortCode)">
+                  <mat-icon>open_in_new</mat-icon> Open Link
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item class="danger-item" (click)="deleteUrl(url.id)">
+                  <mat-icon>delete</mat-icon> Delete
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    }
+  </mat-card>
+</div>

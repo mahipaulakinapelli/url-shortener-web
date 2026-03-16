@@ -1,0 +1,230 @@
+.page {
+  padding: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 28px;
+
+  .back-btn {
+    margin-top: 4px;
+    color: #64748b;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  padding: 28px !important;
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+
+    mat-icon { color: #6366f1; }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+    }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .full-width { width: 100%; }
+
+  .section-divider { margin: 8px 0 4px; }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 4px;
+  }
+
+  .url-prefix {
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .submit-btn {
+    margin-top: 8px;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    gap: 4px;
+  }
+}
+
+.success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 0;
+
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #dcfce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+
+    mat-icon {
+      font-size: 40px;
+      width: 40px;
+      height: 40px;
+      color: #16a34a;
+    }
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 6px;
+  }
+
+  p { color: #64748b; font-size: 14px; margin: 0 0 24px; }
+
+  .short-url-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 12px 16px;
+    width: 100%;
+    margin-bottom: 12px;
+
+    span {
+      flex: 1;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4f46e5;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    button mat-icon { color: #6366f1; }
+  }
+
+  .dest-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 28px;
+    max-width: 100%;
+
+    mat-icon { font-size: 16px; width: 16px; height: 16px; flex-shrink: 0; }
+
+    .dest-url {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .success-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    button {
+      border-radius: 10px;
+      gap: 4px;
+
+      &[color="primary"] {
+        background: linear-gradient(135deg, #6366f1, #818cf8);
+      }
+    }
+  }
+}
+
+.tip-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  padding: 20px !important;
+  background: #fafbff !important;
+
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6366f1;
+    margin: 0 0 16px;
+
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+
+    li {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.7;
+
+      code {
+        background: #eef2ff;
+        color: #6366f1;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+    }
+  }
+}

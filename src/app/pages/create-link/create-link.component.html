@@ -1,0 +1,114 @@
+<div class="page">
+  <div class="page-header">
+    <button mat-icon-button routerLink="/dashboard" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div>
+      <h2>Create Short Link</h2>
+      <p>Shorten any URL and track its performance</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <!-- Form Card -->
+    <mat-card class="form-card">
+      @if (!created) {
+        <div class="card-title">
+          <mat-icon>add_link</mat-icon>
+          <h3>Link Details</h3>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <!-- Long URL -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Destination URL</mat-label>
+            <mat-icon matPrefix>language</mat-icon>
+            <input matInput formControlName="longUrl" placeholder="https://your-long-url.com/page">
+            @if (form.get('longUrl')?.hasError('required') && form.get('longUrl')?.touched) {
+              <mat-error>URL is required</mat-error>
+            } @else if (form.get('longUrl')?.hasError('pattern') && form.get('longUrl')?.touched) {
+              <mat-error>Must start with http:// or https://</mat-error>
+            }
+            <mat-hint>The original URL you want to shorten</mat-hint>
+          </mat-form-field>
+
+          <mat-divider class="section-divider"></mat-divider>
+          <p class="section-label">Optional Settings</p>
+
+          <!-- Custom Alias -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Custom Alias</mat-label>
+            <mat-icon matPrefix>edit</mat-icon>
+            <span matTextPrefix class="url-prefix">{{ baseUrl }}/</span>
+            <input matInput formControlName="customAlias" placeholder="my-link">
+            @if (form.get('customAlias')?.hasError('pattern') && form.get('customAlias')?.touched) {
+              <mat-error>3–20 characters, letters/numbers/dash/underscore only</mat-error>
+            }
+            <mat-hint>Leave blank to auto-generate</mat-hint>
+          </mat-form-field>
+
+          <!-- Expiry Date -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Expiry Date</mat-label>
+            <mat-icon matPrefix>event</mat-icon>
+            <input matInput [matDatepicker]="picker" formControlName="expiresAt" [min]="minDate" placeholder="No expiry">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-hint>Optional — leave blank for a permanent link</mat-hint>
+          </mat-form-field>
+
+          <button mat-flat-button color="primary" type="submit" class="submit-btn" [disabled]="loading">
+            @if (loading) {
+              <mat-spinner diameter="20" color="accent"></mat-spinner>
+            } @else {
+              <mat-icon>bolt</mat-icon> Shorten URL
+            }
+          </button>
+        </form>
+      } @else {
+        <!-- Success State -->
+        <div class="success-state">
+          <div class="success-icon">
+            <mat-icon>check_circle</mat-icon>
+          </div>
+          <h3>Link Created!</h3>
+          <p>Your short link is ready to use</p>
+
+          <div class="short-url-box">
+            <span>{{ created.shortUrl }}</span>
+            <button mat-icon-button (click)="copyCreated()" matTooltip="Copy">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+          </div>
+
+          <div class="dest-info">
+            <mat-icon>arrow_downward</mat-icon>
+            <span class="dest-url">{{ created.longUrl }}</span>
+          </div>
+
+          <div class="success-actions">
+            <button mat-stroked-button (click)="createAnother()">
+              <mat-icon>add</mat-icon> Create Another
+            </button>
+            <button mat-flat-button color="primary" routerLink="/dashboard">
+              <mat-icon>dashboard</mat-icon> Go to Dashboard
+            </button>
+          </div>
+        </div>
+      }
+    </mat-card>
+
+    <!-- Tips Card -->
+    <div class="tips-section">
+      <mat-card class="tip-card">
+        <h4><mat-icon>tips_and_updates</mat-icon> Tips</h4>
+        <ul>
+          <li>Custom aliases make links memorable (e.g. <code>/product-launch</code>)</li>
+          <li>Set an expiry date for time-limited campaigns</li>
+          <li>Track performance in the Analytics page</li>
+          <li>Short links auto-track every click in real time</li>
+        </ul>
+      </mat-card>
+    </div>
+  </div>
+</div>

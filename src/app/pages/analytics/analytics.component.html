@@ -1,0 +1,115 @@
+<div class="page">
+  <div class="page-header">
+    <button mat-icon-button routerLink="/dashboard" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div>
+      <h2>Analytics</h2>
+      <p>Detailed performance data for your short link</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-center">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else if (noId()) {
+    <div class="empty-state">
+      <mat-icon>bar_chart</mat-icon>
+      <h4>No link selected</h4>
+      <p>Select a link from your dashboard to view its analytics</p>
+      <button mat-flat-button color="primary" routerLink="/dashboard">
+        <mat-icon>dashboard</mat-icon> Go to Dashboard
+      </button>
+    </div>
+  } @else if (data()) {
+    <!-- URL Info Banner -->
+    <mat-card class="url-banner">
+      <div class="url-info">
+        <div class="short-badge">
+          <mat-icon>link</mat-icon>
+          <a [href]="baseUrl + '/' + data()!.shortCode" target="_blank">
+            {{ baseUrl }}/{{ data()!.shortCode }}
+          </a>
+        </div>
+        <div class="arrow">
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+        <span class="long-url" [matTooltip]="data()!.longUrl">{{ data()!.longUrl }}</span>
+      </div>
+    </mat-card>
+
+    <!-- Stat Cards -->
+    <div class="stats-grid">
+      <mat-card class="stat-card">
+        <mat-icon class="stat-icon purple">touch_app</mat-icon>
+        <div>
+          <span class="stat-value">{{ data()!.totalClicks }}</span>
+          <span class="stat-label">Total Clicks</span>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-icon class="stat-icon blue">today</mat-icon>
+        <div>
+          <span class="stat-value">{{ data()!.clicksByDay.length ? data()!.clicksByDay[data()!.clicksByDay.length - 1].clicks : 0 }}</span>
+          <span class="stat-label">Clicks Today</span>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-icon class="stat-icon green">show_chart</mat-icon>
+        <div>
+          <span class="stat-value">
+            {{ data()!.clicksByDay.length ? (data()!.totalClicks / data()!.clicksByDay.length | number:'1.1-1') : 0 }}
+          </span>
+          <span class="stat-label">Avg / Day</span>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-icon class="stat-icon orange">schedule</mat-icon>
+        <div>
+          <span class="stat-value">
+            {{ data()!.lastClickedAt ? (data()!.lastClickedAt | date:'MMM d') : '—' }}
+          </span>
+          <span class="stat-label">Last Clicked</span>
+        </div>
+      </mat-card>
+    </div>
+
+    <!-- Chart -->
+    <mat-card class="chart-card">
+      <div class="chart-header">
+        <h3>Clicks Over Time</h3>
+      </div>
+      <div class="chart-container">
+        <canvas #chartCanvas></canvas>
+      </div>
+    </mat-card>
+
+    <!-- Click Log Table -->
+    @if (data()!.clicksByDay.length > 0) {
+      <mat-card class="table-card">
+        <h3>Daily Breakdown</h3>
+        <table mat-table [dataSource]="data()!.clicksByDay" class="breakdown-table">
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let row">{{ row.date | date:'EEEE, MMM d' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="clicks">
+            <th mat-header-cell *matHeaderCellDef>Clicks</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="bar-row">
+                <div class="bar" [style.width.%]="(row.clicks / data()!.totalClicks) * 100"></div>
+                <span>{{ row.clicks }}</span>
+              </div>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="['date','clicks']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['date','clicks'];"></tr>
+        </table>
+      </mat-card>
+    }
+  }
+</div>

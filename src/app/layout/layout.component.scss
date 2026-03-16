@@ -1,0 +1,128 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 240px;
+  background: #1e293b;
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 16px;
+
+    .logo-icon {
+      color: #818cf8;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: -0.3px;
+    }
+  }
+
+  mat-divider {
+    border-color: rgba(255,255,255,0.08);
+  }
+
+  .nav-list {
+    flex: 1;
+    padding-top: 8px;
+
+    a[mat-list-item] {
+      color: #94a3b8;
+      border-radius: 8px;
+      margin: 2px 8px;
+      transition: background 0.15s, color 0.15s;
+
+      mat-icon {
+        color: #64748b;
+        transition: color 0.15s;
+      }
+
+      &:hover {
+        background: rgba(255,255,255,0.06);
+        color: #f1f5f9;
+        mat-icon { color: #818cf8; }
+      }
+
+      &.active-link {
+        background: rgba(129, 140, 248, 0.15);
+        color: #818cf8;
+        font-weight: 500;
+        mat-icon { color: #818cf8; }
+      }
+    }
+  }
+
+  .user-area {
+    padding-bottom: 8px;
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      margin: 4px 8px;
+      transition: background 0.15s;
+
+      &:hover { background: rgba(255,255,255,0.06); }
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6366f1, #818cf8);
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .user-details {
+        flex: 1;
+        overflow: hidden;
+
+        .username {
+          display: block;
+          font-size: 13px;
+          font-weight: 600;
+          color: #e2e8f0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .email {
+          display: block;
+          font-size: 11px;
+          color: #64748b;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      .chevron { color: #64748b; font-size: 18px; }
+    }
+  }
+}
+
+.main-content {
+  background: #f8fafc;
+  overflow-y: auto;
+}

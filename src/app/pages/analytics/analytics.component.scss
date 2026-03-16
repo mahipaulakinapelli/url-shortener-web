@@ -1,0 +1,217 @@
+.page {
+  padding: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+
+  .back-btn { margin-top: 4px; color: #64748b; }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px;
+  }
+
+  p { color: #64748b; font-size: 14px; margin: 0; }
+}
+
+.loading-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 20px;
+  color: #94a3b8;
+
+  mat-icon { font-size: 56px; width: 56px; height: 56px; margin-bottom: 16px; }
+
+  h4 { font-size: 18px; font-weight: 600; color: #64748b; margin: 0 0 8px; }
+  p  { margin: 0 0 24px; font-size: 14px; }
+
+  button {
+    border-radius: 10px;
+    gap: 4px;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+  }
+}
+
+.url-banner {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  padding: 16px 20px !important;
+  margin-bottom: 20px;
+  background: #fafbff !important;
+
+  .url-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    .short-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef2ff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      flex-shrink: 0;
+
+      mat-icon { color: #6366f1; font-size: 18px; width: 18px; height: 18px; }
+
+      a {
+        font-weight: 600;
+        font-family: monospace;
+        font-size: 14px;
+        color: #6366f1;
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+      }
+    }
+
+    .arrow mat-icon { color: #94a3b8; }
+
+    .long-url {
+      font-size: 13px;
+      color: #64748b;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 400px;
+    }
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  padding: 20px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 16px;
+
+  .stat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    &.purple { color: #8b5cf6; }
+    &.blue   { color: #3b82f6; }
+    &.green  { color: #10b981; }
+    &.orange { color: #f59e0b; }
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 4px;
+  }
+}
+
+.chart-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  padding: 24px !important;
+  margin-bottom: 20px;
+
+  .chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+    }
+  }
+
+  .chart-container {
+    height: 280px;
+    position: relative;
+  }
+}
+
+.table-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  padding: 24px !important;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 16px;
+  }
+}
+
+.breakdown-table {
+  width: 100%;
+
+  th {
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #fafafa;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  td { border-bottom: 1px solid #f8fafc; padding: 10px 16px; }
+
+  tr:hover td { background: #fafafa; }
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .bar {
+    height: 8px;
+    background: linear-gradient(90deg, #6366f1, #818cf8);
+    border-radius: 4px;
+    min-width: 4px;
+    max-width: 200px;
+    transition: width 0.4s ease;
+  }
+
+  span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    min-width: 24px;
+  }
+}
